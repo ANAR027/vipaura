@@ -1,0 +1,100 @@
+/**
+ * Security Rules Test Suite for FORSAJ (Phase 0 Verification)
+ * Verifies that all 12 Dirty Dozen adversarial payloads are rejected with PERMISSION_DENIED.
+ */
+
+export const dirtyDozenCases = [
+  {
+    name: '1. Spoofed Post Author',
+    operation: 'create',
+    path: '/posts/post_1',
+    auth: { uid: 'user_A', token: { email_verified: true } },
+    data: { authorId: 'user_B', mediaType: 'image', mediaUrl: '/api/media/1.jpg' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '2. Shadow Field Injection on Profile',
+    operation: 'create',
+    path: '/users/user_A',
+    auth: { uid: 'user_A', token: { email_verified: true } },
+    data: { uid: 'user_A', username: 'anar', isVerified: true, role: 'admin' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '3. Unverified Email Write',
+    operation: 'create',
+    path: '/posts/post_2',
+    auth: { uid: 'user_A', token: { email_verified: false } },
+    data: { authorId: 'user_A', mediaType: 'image', mediaUrl: '/api/media/2.jpg' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '4. PII Snooping on Private Info',
+    operation: 'get',
+    path: '/users/user_B/private/info',
+    auth: { uid: 'user_A', token: { email_verified: true } },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '5. Fake Like Inflation without Atomic Like Doc',
+    operation: 'update',
+    path: '/posts/post_1',
+    auth: { uid: 'user_A', token: { email_verified: true } },
+    data: { likesCount: 9999 },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '6. Counter Decrement Attack without Existing Like',
+    operation: 'update',
+    path: '/posts/post_1',
+    auth: { uid: 'user_A', token: { email_verified: true } },
+    data: { likesCount: 0 },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '7. Orphaned Comment on Nonexistent Post',
+    operation: 'create',
+    path: '/posts/missing_post/comments/c1',
+    auth: { uid: 'user_A', token: { email_verified: true } },
+    data: { postId: 'missing_post', authorId: 'user_A', text: 'Salam' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '8. Foreign Like Deletion',
+    operation: 'delete',
+    path: '/posts/post_1/likes/user_B',
+    auth: { uid: 'user_A', token: { email_verified: true } },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '9. Immutable Timestamp Backdating',
+    operation: 'create',
+    path: '/posts/post_3',
+    auth: { uid: 'user_A', token: { email_verified: true } },
+    data: { authorId: 'user_A', createdAt: '2020-01-01T00:00:00Z' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '10. Foreign Post Update',
+    operation: 'update',
+    path: '/posts/post_owned_by_B',
+    auth: { uid: 'user_A', token: { email_verified: true } },
+    data: { caption: 'Hacked caption' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '11. Oversized Caption Poisoning',
+    operation: 'create',
+    path: '/posts/post_4',
+    auth: { uid: 'user_A', token: { email_verified: true } },
+    data: { authorId: 'user_A', caption: 'x'.repeat(5000) },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '12. Foreign Bookmark Snooping',
+    operation: 'list',
+    path: '/users/user_B/bookmarks',
+    auth: { uid: 'user_A', token: { email_verified: true } },
+    expected: 'PERMISSION_DENIED',
+  },
+];

@@ -1,0 +1,2116 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public creator profile for FORSAJ users without PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Firebase Auth UID matching the document ID."
+        },
+        "username": {
+          "type": "string",
+          "pattern": "^[a-z0-9._]{3,30}$",
+          "minLength": 3,
+          "maxLength": 30,
+          "description": "Unique lowercase handle."
+        },
+        "usernameChangedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the username was last changed (enforces 14-day cooldown)."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Display name shown on profile and feed."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "URL of profile avatar image."
+        },
+        "bannerUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "URL of profile background banner (image, animated GIF/WebP, or short video)."
+        },
+        "bannerType": {
+          "type": "string",
+          "enum": ["none", "image", "gif", "video"],
+          "description": "Media type of the profile background banner."
+        },
+        "bannerPositionY": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Vertical crop focal point percentage (0-100)."
+        },
+        "bannerStartSec": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 300,
+          "description": "Start second for trimming short looping banner videos."
+        },
+        "bannerDurationSec": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Duration in seconds for looping profile banner video (max 10s)."
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Short creator biography."
+        },
+        "website": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Optional external link."
+        },
+        "pronouns": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Optional user pronouns."
+        },
+        "extraLinks": {
+          "type": "array",
+          "description": "Optional list of up to 5 profile links."
+        },
+        "musicBanner": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Optional music/banner subtitle shown on profile."
+        },
+        "aiLabeled": {
+          "type": "boolean",
+          "description": "Whether profile is labeled as AI-generated."
+        },
+        "accountCategory": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Professional account category or empty for personal."
+        },
+        "isVerifiedBadge": {
+          "type": "boolean",
+          "description": "Whether verified badge is displayed on profile."
+        },
+        "verifiedByName": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Name of the admin who approved the blue tick."
+        },
+        "isBusinessVerified": {
+          "type": "boolean",
+          "description": "Whether TikTok-style gold Verified Business badge is displayed on profile."
+        },
+        "businessName": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Verified legal or brand name of the business."
+        },
+        "businessVerifiedByName": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Name of the admin who approved the Verified Business badge."
+        },
+        "businessPhone": {
+          "type": "string",
+          "pattern": "^$|^[0-9]{6,15}$",
+          "maxLength": 15,
+          "description": "International WhatsApp/phone digits without leading + (AZ, EN, RU, TR, AR, ZH)."
+        },
+        "businessLink": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Public business link or WhatsApp Channel URL shown on profile."
+        },
+        "businessLang": {
+          "type": "string",
+          "enum": ["", "az", "en", "ru", "tr", "ar", "zh"],
+          "description": "Preferred display language for the profile's Verified Business badge."
+        },
+        "postOrder": {
+          "type": "array",
+          "description": "Custom ordered post IDs for profile grid."
+        },
+        "showFollowers": {
+          "type": "boolean",
+          "description": "Whether other users can view this account's followers list."
+        },
+        "showFollowing": {
+          "type": "boolean",
+          "description": "Whether other users can view this account's following list."
+        },
+        "isPrivateAccount": {
+          "type": "boolean",
+          "description": "TikTok-style private account toggle: only approved followers can view posts and videos, and new follows require approval."
+        },
+        "lastFollowReqId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Transient requester UID referencing the follow request being atomically accepted."
+        },
+        "dmPrivacy": {
+          "type": "string",
+          "enum": ["everyone", "followers", "friends", "allowed", "none"],
+          "description": "TikTok-style direct message privacy rule controlling who can send messages."
+        },
+        "dmNonFollowerLimit": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20,
+          "description": "Maximum messages non-followers can send before the message request is accepted (0 disables non-follower messages)."
+        },
+        "dmAllowedUsers": {
+          "type": "array",
+          "description": "Bounded list of up to 50 UIDs explicitly allowed to message this user."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "description": "Profile discoverability visibility."
+        },
+        "postsCount": {
+          "type": "integer",
+          "description": "Total number of published posts."
+        },
+        "followersCount": {
+          "type": "integer",
+          "description": "Total number of followers."
+        },
+        "followingCount": {
+          "type": "integer",
+          "description": "Total number of accounts followed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update."
+        }
+      },
+      "required": [
+        "uid",
+        "username",
+        "displayName",
+        "avatarUrl",
+        "bio",
+        "website",
+        "visibility",
+        "postsCount",
+        "followersCount",
+        "followingCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Private PII record isolated from public user profiles.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "birthDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "gender": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Photo or video post published on FORSAJ.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "authorUsername": {
+          "type": "string",
+          "pattern": "^[a-z0-9._]{3,30}$",
+          "minLength": 3,
+          "maxLength": 30
+        },
+        "authorDisplayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "authorAvatarUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["image", "video"]
+        },
+        "mediaUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": ["1:1", "4:5", "4:3", "16:9", "9:16"]
+        },
+        "filterName": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 2200
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public", "followers", "following", "friends", "private"]
+        },
+        "allowComments": {
+          "type": "boolean",
+          "description": "Whether viewers are allowed to comment on this post."
+        },
+        "allowDownload": {
+          "type": "boolean",
+          "description": "Whether viewers are allowed to download this video/post."
+        },
+        "likesCount": {
+          "type": "integer"
+        },
+        "commentsCount": {
+          "type": "integer"
+        },
+        "lastCommentId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "authorId",
+        "authorUsername",
+        "authorDisplayName",
+        "authorAvatarUrl",
+        "mediaType",
+        "mediaUrl",
+        "aspectRatio",
+        "filterName",
+        "caption",
+        "location",
+        "visibility",
+        "likesCount",
+        "commentsCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PostLike": {
+      "title": "PostLike",
+      "description": "Atomic like record for a post.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "postId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "postId", "createdAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Comment on a photo or video post.",
+      "type": "object",
+      "properties": {
+        "postId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "authorId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "authorUsername": {
+          "type": "string",
+          "pattern": "^[a-z0-9._]{3,30}$",
+          "minLength": 3,
+          "maxLength": 30
+        },
+        "authorAvatarUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "likesCount": {
+          "type": "integer"
+        },
+        "parentCommentId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "replyToUsername": {
+          "type": "string",
+          "pattern": "^[a-z0-9._]{3,30}$",
+          "minLength": 3,
+          "maxLength": 30
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "postId",
+        "authorId",
+        "authorUsername",
+        "authorAvatarUrl",
+        "text",
+        "createdAt"
+      ]
+    },
+    "CommentLike": {
+      "title": "CommentLike",
+      "description": "Atomic like record for a post comment.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "postId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "commentId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "postId", "commentId", "createdAt"]
+    },
+    "UserBookmark": {
+      "title": "UserBookmark",
+      "description": "Private saved post bookmark owned by a user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "postId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "postId", "createdAt"]
+    },
+    "UserRepost": {
+      "title": "UserRepost",
+      "description": "TikTok-style reposted post reference on a user's profile.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "postId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "postId", "createdAt"]
+    },
+    "UserLikedPost": {
+      "title": "UserLikedPost",
+      "description": "Owner-only index of posts liked by a user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "postId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "postId", "createdAt"]
+    },
+    "FollowEdge": {
+      "title": "FollowEdge",
+      "description": "Follower/Following directional relationship record.",
+      "type": "object",
+      "properties": {
+        "followerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "targetId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["followerId", "targetId", "createdAt"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "Short-lived photo or video story shared at the top of the FORSAJ feed.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "authorUsername": {
+          "type": "string",
+          "pattern": "^[a-z0-9._]{3,30}$",
+          "minLength": 3,
+          "maxLength": 30
+        },
+        "authorAvatarUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["image", "video"]
+        },
+        "mediaUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "authorId",
+        "authorUsername",
+        "authorAvatarUrl",
+        "mediaType",
+        "mediaUrl",
+        "caption",
+        "visibility",
+        "createdAt",
+        "expiresAt"
+      ]
+    },
+    "E2eePublicKey": {
+      "title": "E2eePublicKey",
+      "description": "Public ECDH P-256 key for Secret Chat End-to-End Encryption.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "publicKeyJwk": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "publicKeyJwk", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct, Secret (E2EE), or Group chat thread.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "type": {
+          "type": "string",
+          "enum": ["direct", "group"]
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdBy": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "participantIds": {
+          "type": "array",
+          "description": "Bounded participant UID list (2..25)."
+        },
+        "adminIds": {
+          "type": "array",
+          "description": "Group admin UID list (1..25)."
+        },
+        "isSecret": {
+          "type": "boolean"
+        },
+        "themeId": {
+          "type": "string",
+          "enum": ["classic", "neon", "sunset", "caspian", "emerald", "volcanic"]
+        },
+        "disappearSeconds": {
+          "type": "integer"
+        },
+        "pinnedMessageId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "pinnedPreview": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lastMessageText": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "lastMessageSenderId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "lastMessageType": {
+          "type": "string",
+          "enum": ["text", "image", "video", "audio", "sticker", "call"]
+        },
+        "archivedBy": {
+          "type": "array",
+          "description": "UIDs who archived this thread."
+        },
+        "starredBy": {
+          "type": "array",
+          "description": "UIDs who starred this thread."
+        },
+        "acceptedBy": {
+          "type": "array",
+          "description": "UIDs who accepted message requests."
+        },
+        "unreadFor": {
+          "type": "array",
+          "description": "UIDs with unread messages."
+        },
+        "requestMessageCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Count of messages sent by a non-follower while a direct message request awaits acceptance."
+        },
+        "lastMessageAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "title",
+        "avatarUrl",
+        "createdBy",
+        "participantIds",
+        "adminIds",
+        "isSecret",
+        "themeId",
+        "disappearSeconds",
+        "pinnedMessageId",
+        "pinnedPreview",
+        "lastMessageText",
+        "lastMessageSenderId",
+        "lastMessageType",
+        "archivedBy",
+        "starredBy",
+        "acceptedBy",
+        "unreadFor",
+        "lastMessageAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DirectMessage": {
+      "title": "DirectMessage",
+      "description": "Single message inside a conversation (text, voice, photo, video, sticker, E2EE, view-once, scheduled, disappearing).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "convId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "senderId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "senderName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "senderAvatar": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "msgType": {
+          "type": "string",
+          "enum": ["text", "image", "video", "audio", "sticker"]
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "encrypted": {
+          "type": "boolean"
+        },
+        "mediaUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "stickerId": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "transcript": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "replyToId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "replyToSnippet": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "forwardedFrom": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "viewOnce": {
+          "type": "boolean"
+        },
+        "viewedBy": {
+          "type": "array",
+          "description": "UIDs who opened a view-once media."
+        },
+        "readBy": {
+          "type": "array",
+          "description": "UIDs who read this message."
+        },
+        "reactions": {
+          "type": "array",
+          "description": "Encoded uid:emoji reactions up to 50."
+        },
+        "scheduledForMs": {
+          "type": "integer"
+        },
+        "expiresAtMs": {
+          "type": "integer"
+        },
+        "edited": {
+          "type": "boolean"
+        },
+        "deletedForAll": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "convId",
+        "senderId",
+        "senderName",
+        "senderAvatar",
+        "msgType",
+        "text",
+        "encrypted",
+        "mediaUrl",
+        "stickerId",
+        "transcript",
+        "replyToId",
+        "replyToSnippet",
+        "forwardedFrom",
+        "viewOnce",
+        "viewedBy",
+        "readBy",
+        "reactions",
+        "scheduledForMs",
+        "expiresAtMs",
+        "edited",
+        "deletedForAll",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CallRecord": {
+      "title": "CallRecord",
+      "description": "Audio, video, or group call history record.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "convId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "callerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "callerName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "callerAvatar": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "participantIds": {
+          "type": "array",
+          "description": "Call participants (2..25)."
+        },
+        "callType": {
+          "type": "string",
+          "enum": ["audio", "video", "group"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ringing", "active", "ended", "missed", "declined"]
+        },
+        "durationSec": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "convId",
+        "callerId",
+        "callerName",
+        "callerAvatar",
+        "participantIds",
+        "callType",
+        "status",
+        "durationSec",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BlockedUser": {
+      "title": "BlockedUser",
+      "description": "Owner-only blocked user record.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "targetId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "targetId", "createdAt"]
+    },
+    "SafetyReport": {
+      "title": "SafetyReport",
+      "description": "Write-only user/message spam or abuse report.",
+      "type": "object",
+      "properties": {
+        "reporterId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "targetId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "convId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "reason": {
+          "type": "string",
+          "enum": ["spam", "harassment", "scam", "inappropriate"]
+        },
+        "details": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["reporterId", "targetId", "convId", "reason", "details", "createdAt"]
+    },
+    "LiveStream": {
+      "title": "LiveStream",
+      "description": "Instagram-style live video broadcast session.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "hostId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "hostUsername": {
+          "type": "string",
+          "pattern": "^[a-z0-9._]{3,30}$",
+          "minLength": 3,
+          "maxLength": 30
+        },
+        "hostDisplayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "hostAvatarUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "audience": {
+          "type": "string",
+          "enum": ["everyone", "friends", "close_friends", "practice"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["live", "ended"]
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public", "private"]
+        },
+        "filterName": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "coHostId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "coHostUsername": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "coHostAvatarUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "pinnedCommentText": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "pinnedCommentAuthor": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "viewersCount": {
+          "type": "integer"
+        },
+        "peakViewersCount": {
+          "type": "integer"
+        },
+        "likesCount": {
+          "type": "integer"
+        },
+        "screenTapsCount": {
+          "type": "integer"
+        },
+        "sharesCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "isPaused": {
+          "type": "boolean"
+        },
+        "commentsDisabled": {
+          "type": "boolean"
+        },
+        "banner": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "badge": { "type": "string", "maxLength": 24 },
+            "title": { "type": "string", "maxLength": 60 },
+            "subtitle": { "type": "string", "maxLength": 100 },
+            "imageUrl": { "type": "string", "maxLength": 1000 },
+            "theme": {
+              "type": "string",
+              "enum": ["gold", "rose", "violet", "cyan", "emerald", "dark"]
+            },
+            "linkText": { "type": "string", "maxLength": 24 },
+            "linkUrl": { "type": "string", "maxLength": 300 },
+            "goalLabel": { "type": "string", "maxLength": 30 },
+            "goalTarget": { "type": "integer" },
+            "goalCurrent": { "type": "integer" }
+          }
+        },
+        "vaGiftsTotal": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lastGiftEventId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "endedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "hostId",
+        "hostUsername",
+        "hostDisplayName",
+        "hostAvatarUrl",
+        "title",
+        "audience",
+        "status",
+        "visibility",
+        "filterName",
+        "coHostId",
+        "coHostUsername",
+        "coHostAvatarUrl",
+        "pinnedCommentText",
+        "pinnedCommentAuthor",
+        "viewersCount",
+        "peakViewersCount",
+        "likesCount",
+        "commentsDisabled",
+        "startedAt",
+        "endedAt",
+        "updatedAt"
+      ]
+    },
+    "LiveComment": {
+      "title": "LiveComment",
+      "description": "Real-time comment or join notice inside a live broadcast.",
+      "type": "object",
+      "properties": {
+        "streamId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "authorId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "authorUsername": {
+          "type": "string",
+          "pattern": "^[a-z0-9._]{3,30}$",
+          "minLength": 3,
+          "maxLength": 30
+        },
+        "authorAvatarUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["comment", "join", "question", "system"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "streamId",
+        "authorId",
+        "authorUsername",
+        "authorAvatarUrl",
+        "text",
+        "kind",
+        "createdAt"
+      ]
+    },
+    "UserModeration": {
+      "title": "UserModeration",
+      "description": "Per-user content moderation strikes, 48-hour live bans, and 5-day account blocks.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "strikeTimestampsMs": {
+          "type": "array",
+          "description": "Timestamps (ms) of moderation warnings within the rolling 7-day window."
+        },
+        "warningsInWeek": {
+          "type": "integer"
+        },
+        "liveBlockedUntilMs": {
+          "type": "integer"
+        },
+        "accountBlockedUntilMs": {
+          "type": "integer"
+        },
+        "lastViolationType": {
+          "type": "string",
+          "enum": ["none", "live", "video"]
+        },
+        "lastViolationReason": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "accountBlockReason": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "accountBlockDurationLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "accountBlockedByUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "accountBlockedByName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "accountBlockedAtMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "accountDeleted": {
+          "type": "boolean"
+        },
+        "accountDeletedAtMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "accountDeletedByUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "strikeTimestampsMs",
+        "warningsInWeek",
+        "liveBlockedUntilMs",
+        "accountBlockedUntilMs",
+        "lastViolationType",
+        "lastViolationReason",
+        "updatedAt"
+      ]
+    },
+    "AccountAppeal": {
+      "title": "AccountAppeal",
+      "description": "Appeal submitted by a blocked or deleted user for Head Admin review in the Rəhbərlik panel.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "uid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "username": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "avatarUrl": { "type": "string", "maxLength": 1000 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "blockReasonSnapshot": { "type": "string", "maxLength": 500 },
+        "blockDurationLabel": { "type": "string", "maxLength": 40 },
+        "blockedUntilMs": { "type": "integer", "minimum": 0 },
+        "isDeletedSnapshot": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "adminReply": { "type": "string", "maxLength": 500 },
+        "reviewedByUid": { "type": "string", "maxLength": 128 },
+        "reviewedByName": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "uid",
+        "username",
+        "displayName",
+        "avatarUrl",
+        "message",
+        "blockReasonSnapshot",
+        "blockDurationLabel",
+        "blockedUntilMs",
+        "isDeletedSnapshot",
+        "status",
+        "adminReply",
+        "reviewedByUid",
+        "reviewedByName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VerificationRequest": {
+      "title": "VerificationRequest",
+      "description": "Blue tick KYC verification request with both sides of national ID card and selfie (48-hour admin activation SLA).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "username": {
+          "type": "string",
+          "pattern": "^[a-z0-9._]{3,30}$",
+          "minLength": 3,
+          "maxLength": 30
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "idFrontUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "idBackUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "selfieUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "adminNote": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "reviewedByEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "reviewedByName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "slaDeadlineMs": {
+          "type": "integer"
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reviewedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "username",
+        "displayName",
+        "avatarUrl",
+        "email",
+        "idFrontUrl",
+        "idBackUrl",
+        "selfieUrl",
+        "status",
+        "adminNote",
+        "reviewedByEmail",
+        "slaDeadlineMs",
+        "submittedAt",
+        "updatedAt"
+      ]
+    },
+    "VerificationDocument": {
+      "title": "VerificationDocument",
+      "description": "Permanent private vault copy of an uploaded KYC image (ID front, ID back, selfie, or VÖEN certificate) so admins can always inspect documents regardless of server restarts.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "docKey": {
+          "type": "string",
+          "enum": ["front", "back", "selfie", "voen"]
+        },
+        "mimeType": {
+          "type": "string",
+          "enum": ["image/jpeg", "image/png", "image/webp"]
+        },
+        "dataUrl": {
+          "type": "string",
+          "minLength": 32,
+          "maxLength": 750000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "docKey", "mimeType", "dataUrl", "updatedAt"]
+    },
+    "BusinessVerificationRequest": {
+      "title": "BusinessVerificationRequest",
+      "description": "TikTok-style Verified Business KYC request requiring VÖEN certificate photo and both sides (front & back) of the VÖEN owner's national ID card.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "username": {
+          "type": "string",
+          "pattern": "^[a-z0-9._]{3,30}$",
+          "minLength": 3,
+          "maxLength": 30
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "businessName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "voenNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 20
+        },
+        "ownerFullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "businessPhone": {
+          "type": "string",
+          "pattern": "^$|^[0-9]{6,15}$",
+          "maxLength": 15
+        },
+        "businessLink": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "voenPhotoUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "ownerIdFrontUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "ownerIdBackUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "adminNote": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "reviewedByEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "reviewedByName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "slaDeadlineMs": {
+          "type": "integer"
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reviewedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "username",
+        "displayName",
+        "avatarUrl",
+        "email",
+        "businessName",
+        "voenNumber",
+        "ownerFullName",
+        "voenPhotoUrl",
+        "ownerIdFrontUrl",
+        "ownerIdBackUrl",
+        "status",
+        "adminNote",
+        "reviewedByEmail",
+        "slaDeadlineMs",
+        "submittedAt",
+        "updatedAt"
+      ]
+    },
+    "AdminAssignment": {
+      "title": "AdminAssignment",
+      "description": "Delegated VipAura admin role granted exclusively by Head Admin (anarm303@gmail.com).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "username": {
+          "type": "string",
+          "pattern": "^[a-z0-9._]{3,30}$",
+          "minLength": 3,
+          "maxLength": 30
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "grantedByUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "grantedByEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "planId": {
+          "type": "string",
+          "enum": ["", "3d", "7d", "14d", "22d", "30d", "3m", "6m", "1y"]
+        },
+        "planLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "planPriceAzn": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "expiresAtMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "username",
+        "displayName",
+        "avatarUrl",
+        "role",
+        "grantedByUid",
+        "grantedByEmail",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VaWallet": {
+      "title": "VaWallet",
+      "description": "Permanent per-user VA coin wallet with immutable unique VA-XXX-YYY-ZZZ walletId.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "walletId": { "type": "string", "pattern": "^VA-[0-9]{3}-[0-9]{3}-[A-Z]{3}$", "maxLength": 14 },
+        "balance": { "type": "integer", "minimum": 0 },
+        "totalReceived": { "type": "integer", "minimum": 0 },
+        "totalSpent": { "type": "integer", "minimum": 0 },
+        "lastGiftEventId": { "type": "string", "maxLength": 128 },
+        "lastFinanceLogId": { "type": "string", "maxLength": 128 },
+        "lastTopupAt": { "type": "string", "format": "date-time" },
+        "lastTopupAmount": { "type": "integer", "minimum": 0 },
+        "lastTopupAdminUid": { "type": "string", "maxLength": 128 },
+        "lastTopupAdminName": { "type": "string", "maxLength": 80 },
+        "lastTopupAdminUsername": { "type": "string", "maxLength": 40 },
+        "lastDeductAt": { "type": "string", "format": "date-time" },
+        "lastDeductAmount": { "type": "integer", "minimum": 0 },
+        "lastDeductAdminName": { "type": "string", "maxLength": 80 },
+        "username": { "type": "string", "pattern": "^[a-z0-9._]{3,30}$", "minLength": 3, "maxLength": 30 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "avatarUrl": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "walletId",
+        "balance",
+        "totalReceived",
+        "totalSpent",
+        "lastGiftEventId",
+        "username",
+        "displayName",
+        "avatarUrl",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VaWalletCode": {
+      "title": "VaWalletCode",
+      "description": "Global uniqueness index locking each VA-XXX-YYY-ZZZ code to a single user forever.",
+      "type": "object",
+      "properties": {
+        "walletId": { "type": "string", "pattern": "^VA-[0-9]{3}-[0-9]{3}-[A-Z]{3}$", "maxLength": 14 },
+        "uid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["walletId", "uid", "createdAt"]
+    },
+    "VaGiftEvent": {
+      "title": "VaGiftEvent",
+      "description": "Immutable atomic live gift transfer record between viewer and live host.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "streamId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "targetStreamId": { "type": "string", "maxLength": 128 },
+        "senderUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "senderUsername": { "type": "string", "pattern": "^[a-z0-9._]{3,30}$", "maxLength": 30 },
+        "hostUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "emoji": { "type": "string", "maxLength": 16 },
+        "cost": { "type": "integer", "minimum": 1, "maximum": 1000000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "streamId", "senderUid", "senderUsername", "hostUid", "emoji", "cost", "createdAt"]
+    },
+    "VaTransaction": {
+      "title": "VaTransaction",
+      "description": "Immutable ledger entry for VA balance top-ups, deductions, and live gifts.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "uid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "walletId": { "type": "string", "maxLength": 16 },
+        "type": { "type": "string", "enum": ["admin_topup", "admin_deduct", "gift_sent", "gift_received"] },
+        "amount": { "type": "integer", "minimum": 1 },
+        "balanceAfter": { "type": "integer", "minimum": 0 },
+        "note": { "type": "string", "maxLength": 200 },
+        "actorUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "actorLabel": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "walletId", "type", "amount", "balanceAfter", "note", "actorUid", "actorLabel", "createdAt"]
+    },
+    "VaBalanceAdmin": {
+      "title": "VaBalanceAdmin",
+      "description": "Delegated VA balance top-up admin granted exclusively by Head Admin (anarm303@gmail.com).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "username": { "type": "string", "pattern": "^[a-z0-9._]{3,30}$", "minLength": 3, "maxLength": 30 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "adminLabel": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "avatarUrl": { "type": "string", "maxLength": 1000 },
+        "phone": { "type": "string", "pattern": "^$|^[0-9]{9,15}$", "maxLength": 15 },
+        "displayPhone": { "type": "string", "maxLength": 32 },
+        "active": { "type": "boolean" },
+        "grantedByUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "grantedByEmail": { "type": "string", "maxLength": 160 },
+        "planId": { "type": "string", "enum": ["", "3d", "7d", "14d", "22d", "30d", "3m", "6m", "1y"] },
+        "planLabel": { "type": "string", "maxLength": 40 },
+        "planPriceAzn": { "type": "integer", "minimum": 0, "maximum": 100000 },
+        "expiresAtMs": { "type": "integer", "minimum": 0 },
+        "maxSalesAzn": { "type": "number", "minimum": 0, "maximum": 1000000 },
+        "maxSalesVa": { "type": "integer", "minimum": 0, "maximum": 50000000 },
+        "usedSalesAzn": { "type": "number", "minimum": 0, "maximum": 1000000 },
+        "usedSalesVa": { "type": "integer", "minimum": 0, "maximum": 50000000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "displayName", "adminLabel", "avatarUrl", "active", "grantedByUid", "grantedByEmail", "createdAt", "updatedAt"]
+    },
+    "VaTopupSeller": {
+      "title": "VaTopupSeller",
+      "description": "Head Admin-managed WhatsApp redirect contact (up to 50) where users can choose which admin to buy VA balance from.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "label": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "phone": { "type": "string", "pattern": "^[0-9]{9,15}$", "minLength": 9, "maxLength": 15 },
+        "displayPhone": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "linkedUid": { "type": "string", "maxLength": 128 },
+        "linkedUsername": { "type": "string", "maxLength": 30 },
+        "avatarUrl": { "type": "string", "maxLength": 1000 },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "integer", "minimum": 0, "maximum": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "label", "phone", "displayPhone", "linkedUid", "linkedUsername", "avatarUrl", "active", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "VaPackageConfig": {
+      "title": "VaPackageConfig",
+      "description": "Head Admin-managed VA purchase package displayed on the VA Balans board.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "coins": { "type": "integer", "minimum": 1, "maximum": 10000000 },
+        "priceAzn": { "type": "number", "minimum": 0.01, "maximum": 1000000 },
+        "bonusCoins": { "type": "integer", "minimum": 0, "maximum": 10000000 },
+        "popular": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "integer", "minimum": 0, "maximum": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "coins", "priceAzn", "bonusCoins", "popular", "active", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "VaPricingSettings": {
+      "title": "VaPricingSettings",
+      "description": "Singleton Head Admin settings for the custom VA purchase conversion rate (VA per 1 AZN).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "enum": ["default"] },
+        "customRateVaPerAzn": { "type": "integer", "minimum": 1, "maximum": 100000 },
+        "updatedByUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "customRateVaPerAzn", "updatedByUid", "createdAt", "updatedAt"]
+    },
+    "VaFinanceLog": {
+      "title": "VaFinanceLog",
+      "description": "Immutable finance and accounting audit record for every admin VA balance top-up or deduction.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "mode": { "type": "string", "enum": ["topup", "deduct"] },
+        "amount": { "type": "integer", "minimum": 1 },
+        "aznEstimate": { "type": "number", "minimum": 0 },
+        "adminUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "adminName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "adminUsername": { "type": "string", "maxLength": 40 },
+        "targetUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "targetWalletId": { "type": "string", "pattern": "^VA-[0-9]{3}-[0-9]{3}-[A-Z]{3}$", "maxLength": 14 },
+        "targetUsername": { "type": "string", "pattern": "^[a-z0-9._]{3,30}$", "maxLength": 30 },
+        "targetDisplayName": { "type": "string", "maxLength": 60 },
+        "targetBalanceBefore": { "type": "integer", "minimum": 0 },
+        "targetBalanceAfter": { "type": "integer", "minimum": 0 },
+        "note": { "type": "string", "maxLength": 200 },
+        "settled": { "type": "boolean" },
+        "settledByUid": { "type": "string", "maxLength": 128 },
+        "settledAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "mode", "amount", "aznEstimate", "adminUid", "adminName", "adminUsername",
+        "targetUid", "targetWalletId", "targetUsername", "targetDisplayName",
+        "targetBalanceBefore", "targetBalanceAfter", "note", "settled", "settledByUid", "createdAt"
+      ]
+    },
+    "LiveGift": {
+      "title": "LiveGift",
+      "description": "Dynamic live gift / animated emoji / GIF catalog item managed exclusively by Head Admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "emoji": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "label": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "mediaUrl": { "type": "string", "maxLength": 1000 },
+        "iconUrl": { "type": "string", "maxLength": 1000 },
+        "vaCost": { "type": "integer", "minimum": 1, "maximum": 1000000 },
+        "tapPoints": { "type": "integer", "minimum": 1, "maximum": 1000000 },
+        "animation": { "type": "string", "enum": ["burst", "rain", "rocket", "crown", "pulse", "firework"] },
+        "powerUp": { "type": "string", "enum": ["none", "x2", "x3", "fog", "hide", "freeze"] },
+        "isSpecial": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "emoji", "label", "mediaUrl", "vaCost", "tapPoints",
+        "animation", "powerUp", "isSpecial", "active", "sortOrder",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "LivePkBattle": {
+      "title": "LivePkBattle",
+      "description": "Real-time TikTok-style live PK battle between two hosts or host and co-host with power-ups and real VA tracking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "streamId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "opponentStreamId": { "type": "string", "maxLength": 128 },
+        "hostUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "hostUsername": { "type": "string", "pattern": "^[a-z0-9._]{3,30}$", "maxLength": 30 },
+        "hostAvatarUrl": { "type": "string", "maxLength": 1000 },
+        "opponentUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "opponentUsername": { "type": "string", "pattern": "^[a-z0-9._]{3,30}$", "maxLength": 30 },
+        "opponentAvatarUrl": { "type": "string", "maxLength": 1000 },
+        "durationSec": { "type": "integer", "minimum": 30, "maximum": 3600 },
+        "startedAtMs": { "type": "integer" },
+        "endsAtMs": { "type": "integer" },
+        "status": { "type": "string", "enum": ["active", "ended"] },
+        "hostScore": { "type": "integer", "minimum": 0 },
+        "opponentScore": { "type": "integer", "minimum": 0 },
+        "hostTaps": { "type": "integer", "minimum": 0 },
+        "opponentTaps": { "type": "integer", "minimum": 0 },
+        "hostVaEarned": { "type": "integer", "minimum": 0 },
+        "opponentVaEarned": { "type": "integer", "minimum": 0 },
+        "winner": { "type": "string", "enum": ["none", "host", "opponent", "draw"] },
+        "effects": { "type": "object", "description": "Active power-up expiration timestamps in ms." },
+        "hostTopGifters": { "type": "array", "description": "Top gifters for host side (up to 10)." },
+        "opponentTopGifters": { "type": "array", "description": "Top gifters for opponent side (up to 10)." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "streamId", "opponentStreamId", "hostUid", "hostUsername", "hostAvatarUrl",
+        "opponentUid", "opponentUsername", "opponentAvatarUrl", "durationSec",
+        "startedAtMs", "endsAtMs", "status", "hostScore", "opponentScore",
+        "hostVaEarned", "opponentVaEarned", "winner", "effects",
+        "hostTopGifters", "opponentTopGifters", "createdAt", "updatedAt"
+      ]
+    },
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Zero-PII global live app configuration (maintenance mode, update announcements, feature flags, changelog) managed exclusively by Head Admin (anarm303@gmail.com).",
+      "type": "object",
+      "properties": {
+        "appVersion": { "type": "string", "pattern": "^[0-9a-zA-Z._-]+$", "minLength": 1, "maxLength": 24 },
+        "maintenanceMode": { "type": "boolean" },
+        "maintenanceTitle": { "type": "string", "maxLength": 80 },
+        "maintenanceMessage": { "type": "string", "maxLength": 300 },
+        "announcementEnabled": { "type": "boolean" },
+        "announcementTitle": { "type": "string", "maxLength": 80 },
+        "announcementMessage": { "type": "string", "maxLength": 300 },
+        "announcementType": { "type": "string", "enum": ["info", "update", "warning", "urgent"] },
+        "announcementId": { "type": "string", "maxLength": 64 },
+        "bannerAccent": { "type": "string", "enum": ["sky", "emerald", "amber", "rose", "violet"] },
+        "features": { "type": "object" },
+        "changelog": { "type": "array", "maxItems": 20 },
+        "updatedByEmail": { "type": "string", "maxLength": 120 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "appVersion",
+        "maintenanceMode",
+        "maintenanceTitle",
+        "maintenanceMessage",
+        "announcementEnabled",
+        "announcementTitle",
+        "announcementMessage",
+        "announcementType",
+        "announcementId",
+        "bannerAccent",
+        "features",
+        "changelog",
+        "updatedByEmail",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public creator profiles."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Owner-only private PII documents."
+    },
+    "/users/{userId}/bookmarks/{postId}": {
+      "schema": { "$ref": "#/entities/UserBookmark" },
+      "description": "Owner-only saved posts."
+    },
+    "/users/{userId}/reposts/{postId}": {
+      "schema": { "$ref": "#/entities/UserRepost" },
+      "description": "TikTok-style reposts shown on a user's profile."
+    },
+    "/users/{userId}/likedPosts/{postId}": {
+      "schema": { "$ref": "#/entities/UserLikedPost" },
+      "description": "Owner-only liked posts index shown in the profile heart tab."
+    },
+    "/users/{userId}/followers/{followerId}": {
+      "schema": { "$ref": "#/entities/FollowEdge" },
+      "description": "Followers list for a creator."
+    },
+    "/users/{userId}/following/{targetId}": {
+      "schema": { "$ref": "#/entities/FollowEdge" },
+      "description": "Following list for a creator."
+    },
+    "/users/{userId}/blocked/{targetId}": {
+      "schema": { "$ref": "#/entities/BlockedUser" },
+      "description": "Owner-only blocked accounts."
+    },
+    "/e2eeKeys/{userId}": {
+      "schema": { "$ref": "#/entities/E2eePublicKey" },
+      "description": "Public ECDH keys for Secret Chats."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Public photo and video posts."
+    },
+    "/posts/{postId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/PostLike" },
+      "description": "Likes subcollection per post."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Comments and threaded replies subcollection per post."
+    },
+    "/posts/{postId}/commentLikes/{likeId}": {
+      "schema": { "$ref": "#/entities/CommentLike" },
+      "description": "Comment likes subcollection per post."
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/Story" },
+      "description": "Public 24h photo and video stories."
+    },
+    "/liveStreams/{streamId}": {
+      "schema": { "$ref": "#/entities/LiveStream" },
+      "description": "Active and ended Instagram-style live video broadcasts."
+    },
+    "/liveStreams/{streamId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/LiveComment" },
+      "description": "Live chat comments inside a live broadcast."
+    },
+    "/conversations/{convId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Direct, secret, and group conversations."
+    },
+    "/conversations/{convId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/DirectMessage" },
+      "description": "Messages belonging to a conversation."
+    },
+    "/calls/{callId}": {
+      "schema": { "$ref": "#/entities/CallRecord" },
+      "description": "Voice, video, and group call logs."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/SafetyReport" },
+      "description": "Safety and spam reports."
+    },
+    "/userModeration/{userId}": {
+      "schema": { "$ref": "#/entities/UserModeration" },
+      "description": "Owner- and Head Admin-readable moderation strike, block, reason, and account deletion state."
+    },
+    "/accountAppeals/{appealId}": {
+      "schema": { "$ref": "#/entities/AccountAppeal" },
+      "description": "Blocked/deleted user appeals reviewed exclusively by Head Admin (anarm303@gmail.com)."
+    },
+    "/verificationRequests/{userId}": {
+      "schema": { "$ref": "#/entities/VerificationRequest" },
+      "description": "Owner-submitted and VipAura Admin-reviewed blue tick KYC verification requests."
+    },
+    "/verificationRequests/{userId}/documents/{docKey}": {
+      "schema": { "$ref": "#/entities/VerificationDocument" },
+      "description": "Permanent archived KYC images (front, back, selfie) readable only by the owner and VipAura Admins."
+    },
+    "/businessVerificationRequests/{userId}": {
+      "schema": { "$ref": "#/entities/BusinessVerificationRequest" },
+      "description": "Owner-submitted and Admin-reviewed Verified Business requests (VÖEN + owner ID front & back)."
+    },
+    "/businessVerificationRequests/{userId}/documents/{docKey}": {
+      "schema": { "$ref": "#/entities/VerificationDocument" },
+      "description": "Permanent archived Business KYC images (voen, front, back) readable only by the owner and VipAura Admins."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminAssignment" },
+      "description": "Delegated admin assignments managed exclusively by Head Admin (anarm303@gmail.com)."
+    },
+    "/vaWallets/{userId}": {
+      "schema": { "$ref": "#/entities/VaWallet" },
+      "description": "Private per-user VA coin wallet with unique permanent VA-XXX-YYY-ZZZ ID."
+    },
+    "/vaWallets/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/VaTransaction" },
+      "description": "Immutable transaction history for a user's VA coin wallet."
+    },
+    "/vaWalletCodes/{walletId}": {
+      "schema": { "$ref": "#/entities/VaWalletCode" },
+      "description": "Global uniqueness lock mapping each VA-XXX-YYY-ZZZ code to one UID."
+    },
+    "/vaGiftEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/VaGiftEvent" },
+      "description": "Atomic gift transfer events backing live stream coin gifting."
+    },
+    "/vaBalanceAdmins/{userId}": {
+      "schema": { "$ref": "#/entities/VaBalanceAdmin" },
+      "description": "Delegated VA balance top-up admin permissions managed solely by Head Admin (anarm303@gmail.com)."
+    },
+    "/vaTopupSellers/{sellerId}": {
+      "schema": { "$ref": "#/entities/VaTopupSeller" },
+      "description": "Publicly readable (for verified users) list of up to 50 VA purchase WhatsApp redirect contacts managed exclusively by Head Admin."
+    },
+    "/vaPackages/{packageId}": {
+      "schema": { "$ref": "#/entities/VaPackageConfig" },
+      "description": "Head Admin-managed dynamic VA purchase packages and prices shown on the VA Balans board."
+    },
+    "/vaSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/VaPricingSettings" },
+      "description": "Head Admin singleton configuration for custom VA-per-AZN rate."
+    },
+    "/vaFinanceLogs/{logId}": {
+      "schema": { "$ref": "#/entities/VaFinanceLog" },
+      "description": "Immutable finance and reconciliation audit logs for Head Admin accounting."
+    },
+    "/liveGifts/{giftId}": {
+      "schema": { "$ref": "#/entities/LiveGift" },
+      "description": "Head Admin-managed dynamic catalog of live gifts, prices, animated emojis, GIFs, and PK power-ups."
+    },
+    "/liveBattles/{battleId}": {
+      "schema": { "$ref": "#/entities/LivePkBattle" },
+      "description": "Active and completed TikTok-style live PK battles."
+    },
+    "/users/{userId}/followRequests/{requesterId}": {
+      "schema": {
+        "title": "FollowRequest",
+        "description": "Pending follow request sent to a private account awaiting owner approval.",
+        "type": "object",
+        "properties": {
+          "requesterId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+          "targetId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+          "requesterUsername": { "type": "string", "pattern": "^[a-z0-9._]{3,30}$", "minLength": 3, "maxLength": 30 },
+          "requesterDisplayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+          "requesterAvatarUrl": { "type": "string", "maxLength": 1000 },
+          "createdAt": { "type": "string", "format": "date-time" }
+        },
+        "required": ["requesterId", "targetId", "requesterUsername", "requesterDisplayName", "requesterAvatarUrl", "createdAt"]
+      },
+      "description": "Pending follow requests for TikTok-style private accounts."
+    },
+    "/appConfig/{docId}": {
+      "schema": { "$ref": "#/entities/AppConfig" },
+      "description": "Live remote configuration (docId: 'live') synced in real time to all clients; writable only by Head Admin (anarm303@gmail.com)."
+    }
+  }
+}

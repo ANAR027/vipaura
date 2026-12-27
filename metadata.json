@@ -1,0 +1,12 @@
+{
+  "name": "VipAuraVipAura ",
+  "description": "VipAura ilə canlı yayım açın, PK yarışlarına qoşulun, Reels və foto paylaşın, dostlarla mesajlaşın. Azərbaycanın yeni nəsil sosial şəbəkəsinə qoşulun!",
+  "requestFramePermissions": [
+    "camera",
+  
+   "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

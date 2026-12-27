@@ -1,0 +1,20 @@
+{
+  "name": "VipAura — Canlı Yayım, Reels və Sosial Şəbəkə",
+  "short_name": "VipAura",
+  "description": "VipAura ilə canlı yayım açın, PK yarışlarına qoşulun, Reels və foto paylaşın, dostlarla mesajlaşın. Azərbaycanın yeni nəsil sosial şəbəkəsinə qoşulun!",
+  "lang": "az",
+  "dir": "ltr",
+  "categories": ["social", "entertainment"],
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#e11d48",
+  "icons": [
+    {
+      "src": "/assets/aistudio/file_000000002d6482109884b11465788ecd_b8535787.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
